@@ -18,7 +18,7 @@ advance_mode = 2
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xm6fp"]
 switch_mode = 2
 advance_mode = 2
-advance_expression = "mwep_current == 2"
+advance_expression = "mwep_idx == 2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cqypf"]
 switch_mode = 2
@@ -31,7 +31,7 @@ advance_mode = 2
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e0e1q"]
 switch_mode = 2
 advance_mode = 2
-advance_expression = "mwep_current == 0"
+advance_expression = "mwep_idx == 0"
 
 [resource]
 states/Anim_0/node = SubResource("AnimationNodeAnimation_xm6fp")
