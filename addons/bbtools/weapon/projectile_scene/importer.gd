@@ -25,15 +25,14 @@ func _import_scene(path: String, _flags: int, _options: Dictionary) -> Node:
 	var id := file.get_8()
 	var _type := file.get_8()
 	
+	projectile.use_sabot = file.get_8() as bool
+	
 	var config_path := base_path.path_join("%02d.weapon" % id)
 	projectile.config = load(config_path) as BBWeaponConfig
 	
 	var model_scene_path := file.get_pascal_string()
 	var model_scene := load(model_scene_path) as PackedScene
 	var model := model_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node3D
-	
-	#var model := Node3D.new()
-	#model.scene_file_path = file.get_pascal_string()
 	
 	model.name = "Model"
 	

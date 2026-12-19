@@ -11,6 +11,8 @@ class_name BBProjectile extends CollisionShape3D
 @export var thrust_effect_interval: float = 0.1
 @export var mech_impact_effect: BBEffectConfigGroup
 
+@export var use_sabot: bool
+
 var _flying_effect_timer: float
 var _flying_effect_index: int
 

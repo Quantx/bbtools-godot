@@ -26,13 +26,13 @@ func _process(delta: float) -> void:
 		if _points.size() >= get_bone_count():
 			_points.pop_back()
 	
-	set_bone_pose(0, follow_trans.rotated_local(Vector3.LEFT, PI * 0.5))
+	set_bone_pose(0, follow_trans)
 	for bone_idx in range(1, get_bone_count()):
 		var i := bone_idx - 1
 		
 		var bone_trans: Transform3D
 		if i < _points.size():
-			bone_trans = _points[i].rotated_local(Vector3.LEFT, PI * 0.5)
+			bone_trans = _points[i]
 		else:
 			bone_trans = Transform3D(Basis.from_scale(Vector3.ONE * 0.001), _points[-1].origin)
 		

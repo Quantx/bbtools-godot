@@ -57,6 +57,7 @@ func _import_scene(path: String, _flags: int, _options: Dictionary) -> Node:
 	
 	var ribbon := RibbonTrailMesh.new()
 	ribbon.resource_name = "Trail"
+	ribbon.shape = RibbonTrailMesh.SHAPE_CROSS
 	ribbon.curve = curve
 	ribbon.section_length = 1.0
 	ribbon.section_segments = 1

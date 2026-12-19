@@ -106,12 +106,13 @@ static func surface_from_ray(ray: PhysicsIntersectRayResult3D) -> Surface:
 	return hbx_shape.get_surface(ray)
 
 @export var skeleton: Skeleton3D
+@export var proxy: Node
 
 func on_skeleton_updated() -> void:
 	for n in get_children():
 		if n is BBHitboxShape:
 			var hbs := n as BBHitboxShape
-			var bone_id : int = skeleton.find_bone(hbs.bone_name)
+			var bone_id := skeleton.find_bone(hbs.bone_name)
 			if bone_id >= 0:
 				hbs.transform = skeleton.get_bone_global_pose(bone_id)
 

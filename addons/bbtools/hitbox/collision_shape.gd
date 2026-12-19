@@ -1,7 +1,7 @@
 class_name BBHitboxShape extends CollisionShape3D
 
 @export var quads_data: BBHitboxQuadsData
-@export var bone_name : String
+@export var bone_name: String
 
 func _get_quad_index(ray: PhysicsIntersectRayResult3D) -> int:
 	if shape is HeightMapShape3D:

@@ -145,9 +145,27 @@ func _import_scene(path: String, _flags: int, _options: Dictionary) -> Node:
 			mech.chassis_opt_armor_bones.append(bone_name)
 		
 		if chassis_skeleton.has_bone_meta(i, &"muzzle"):
-			var muzzle := _create_marker("Muzzle%d" % mech.muzzles.size(), mech)
-			mech.muzzles.append(muzzle)
+			var rotation := chassis_skeleton.get_bone_meta(i, &"muzzle") as Array
+			
+			var muzzle_idx := mech.muzzles.size()
+			
+			var base := Node3D.new()
+			base.name = "MuzzleBase%d" % muzzle_idx
+			
+			mech.add_child(base)
+			base.owner = mech
+			
+			var marker := Marker3D.new()
+			marker.name = "Muzzle%d" % muzzle_idx
+			marker.gizmo_extents = marker_gizmo_extents
+			marker.quaternion = Quaternion(rotation[0], rotation[1], rotation[2], rotation[3])
+			
+			base.add_child(marker)
+			marker.owner = mech
+			
 			mech.muzzle_bones.append(bone_name)
+			mech.muzzle_bases.append(base)
+			mech.muzzles.append(marker)
 	
 	var tank_left_bone_idx := chassis_skeleton.find_bone(BBMech.get_special(BBMech.Bones.TankLeft))
 	if tank_left_bone_idx >= 0:

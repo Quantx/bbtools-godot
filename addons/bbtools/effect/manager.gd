@@ -269,26 +269,25 @@ func spawn(cfg: BBEffectConfigGroup, args: Dictionary = {}, effect_owner: Node =
 	
 	return effects
 
-func load_id(id: int) -> BBEffectConfigGroup:
-	assert(id >= 0)
-	var effect_path := "res://proprietary/loc/effects/effects/EFG%04d.efg" % id
-	return load(effect_path) as BBEffectConfigGroup
-
 func load_surface(surf_eff_idx: int, surface: BBHitbox.Surface, sequence_surface_effects: PackedInt32Array = []) -> BBEffectConfigGroup:
-	assert(surface < BBHitbox.Surface.Max) # 28
-	var surface_offset := surface * BBHitbox.Surface.Max + surf_eff_idx
+	if surface == BBHitbox.Surface.None:
+		return null
 	
-	var id: int
+	assert(surface < BBHitbox.Surface.Max) # 28
+	
+	var id := -1
 	if surf_eff_idx < 10: # Yes, this should be 10 instead of 9. I have no idea why
-		assert(surf_eff_idx < 9)
-		
-		assert(sequence_surface_effects.size() == BBAnimationSequence.expected_surface_effects_size)
-		id = sequence_surface_effects[surface_offset + surf_eff_idx]
+		const sequence_effect_count := 9
+		if surf_eff_idx < sequence_effect_count:
+			assert(sequence_surface_effects.size() == BBAnimationSequence.expected_surface_effects_size)
+			id = sequence_surface_effects[surface * sequence_effect_count + surf_eff_idx]
 	else:
-		assert(surf_eff_idx >= 9 && surf_eff_idx < 32) # First 9 entries are always zero
-		id = surface_effects[surface_offset + surf_eff_idx]
+		const surface_effect_count := 32
+		assert(surf_eff_idx >= 9 && surf_eff_idx < surface_effect_count) # First 9 entries are always zero
+		id = surface_effects[surface * surface_effect_count + surf_eff_idx]
 	
 	if id < 0:
 		return null
 	
-	return load_id(id)
+	var effect_path := "res://proprietary/loc/effects/effects/EFG%04d.efg" % id
+	return load(effect_path) as BBEffectConfigGroup

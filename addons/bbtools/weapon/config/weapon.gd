@@ -67,8 +67,6 @@ enum ImpactType {
 	Grenade = 23,
 }
 
-const mlrs_hurtbox_height : float = 2000.0
-
 @export var id: int
 @export var type: WeaponType
 
@@ -131,6 +129,47 @@ var projectile_scene: PackedScene:
 @export var fire_damage: int
 #endregion
 
+## The projectile's trajectory when fired perfectly horizontal
+const flat_trajectory_delta := 0.1
+var flat_trajectory: Curve
+
+func _init() -> void:
+	_init_deferred.call_deferred()
+
+func _init_deferred() -> void:
+	flat_trajectory = null
+	
+	if category not in [WeaponCategory.Laser, WeaponCategory.Bullet, WeaponCategory.Missile, WeaponCategory.CruiseMissile]:
+		return
+	
+	flat_trajectory = Curve.new()
+	flat_trajectory.max_domain = range_max
+	flat_trajectory.max_value = 10.0
+	flat_trajectory.add_point(Vector2.ZERO)
+	
+	var pos := Vector2.ZERO
+	var vel := Vector2(initial_velocity, 0.0)
+	var boost := 1.0
+	
+	var dist := 0.0
+	while dist < range_max:
+		var last_pos := pos
+		
+		if boost_rate > 0.0:
+			boost = minf(boost * boost_rate ** flat_trajectory_delta, boost_max)
+		
+		# Compute gravity influence here (need to use delta since it's m/s^2)
+		# Yes boost also affects gravity for some reason, it's in the original code
+		vel += Vector2.DOWN * (gravity_acceleration * boost * flat_trajectory_delta)
+		
+		pos += vel * (boost * flat_trajectory_delta)
+		
+		flat_trajectory.max_value = maxf(flat_trajectory.max_value, pos.y + 1.0)
+		
+		flat_trajectory.add_point(pos)
+		
+		dist += distance_to(Vector3(last_pos.x, last_pos.y, 0.0), Vector3(pos.x, pos.y, 0.0))
+
 func _get_weapon_scene() -> PackedScene:
 	if !weapon_scene:
 		weapon_scene = load(weapon_scene_path) as PackedScene
@@ -174,14 +213,14 @@ func random_ignite() -> bool:
 
 func get_muzzle_offset(muzzle_idx: int) -> Vector3:
 	muzzle_idx = posmod(muzzle_idx, muzzle_count.x * muzzle_count.y)
-	var muzzle_offset_2d := muzzle_offset * Vector2(muzzle_idx % muzzle_count.x, muzzle_idx / muzzle_count.x)
-	return Vector3(muzzle_offset_2d.x, muzzle_offset_2d.y, 0.0)
+	var muzzle_pos := muzzle_offset * Vector2(muzzle_idx % muzzle_count.x, muzzle_idx / muzzle_count.x)
+	return Vector3(muzzle_pos.x, muzzle_pos.y, 0.0)
 
+const mlrs_hurtbox_height := 2000.0
 func set_mlrs_bomb_warn(collider: CollisionShape3D, muzzle_dir: Vector3) -> void:
 	assert(collider.shape is BoxShape3D)
 	
 	var muzzle_angle := muzzle_dir.angle_to(Vector3(muzzle_dir.x, 0.0, muzzle_dir.z))
-	#print(muzzle_dir, rad_to_deg(muzzle_angle))
 	
 	var warn_size_inner := Vector3(0.0, mlrs_hurtbox_height, range_max - range_min)
 	var warn_size_outer := warn_size_inner + Vector3.ONE * (damage_range * 2.0)

@@ -101,9 +101,14 @@ func _process(delta: float) -> void:
 			BBEffectManager.spawn(smoke_effect, smoke_effect_args)
 
 func _get_pivot_bone() -> int:
+	var bone := -1
 	if flags & Flags.Shoulder == Flags.Shoulder:
-		return skeleton.find_bone("2")
-	return skeleton.find_bone("0")
+		bone = skeleton.find_bone("2")
+	
+	if bone < 0:
+		bone = skeleton.find_bone("0")
+	
+	return bone
 
 func get_pivot_rest() -> Transform3D:
 	var pivot_bone := _get_pivot_bone()
@@ -112,6 +117,11 @@ func get_pivot_rest() -> Transform3D:
 
 func get_pivot_global_rest() -> Transform3D:
 	return skeleton.global_transform * get_pivot_rest()
+
+func get_muzzle_rest() -> Transform3D:
+	var muzzle_bone := skeleton.find_bone(get_special(Bones.Muzzle))
+	assert(muzzle_bone >= 0)
+	return skeleton.get_bone_global_rest(muzzle_bone)
 
 func set_pivot_quaternion(quat: Quaternion) -> void:
 	if flags & Flags.Stationary == Flags.Stationary:

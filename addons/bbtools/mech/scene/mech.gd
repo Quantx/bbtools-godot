@@ -144,6 +144,7 @@ func set_mesh_idx(new_idx: int) -> void:
 @export var foot_left: Marker3D
 
 @export var muzzle_bones: PackedStringArray
+@export var muzzle_bases: Array[Node3D]
 @export var muzzles: Array[Marker3D]
 
 @export var chassis_root_motion_speeds: Dictionary[int,float]
@@ -222,9 +223,9 @@ func _on_skeleton_updated(skeleton: Skeleton3D) -> void:
 	_update_attach_transform(mwep_mount_left, skeleton, Bones.MwepLeft)
 	_update_attach_transform(swep_mount_box, skeleton, Bones.SwepBox)
 	
-	assert(muzzles.size() == muzzle_bones.size())
-	for i in muzzles.size():
-		_update_attach_transform_bone_name(muzzles[i], skeleton, muzzle_bones[i])
+	assert(muzzle_bases.size() == muzzle_bones.size())
+	for i in muzzle_bases.size():
+		_update_attach_transform_bone_name(muzzle_bases[i], skeleton, muzzle_bones[i])
 	
 	# Flip left MWep mount
 	mwep_mount_left.scale = Vector3(-1.0, 1.0, 1.0)
