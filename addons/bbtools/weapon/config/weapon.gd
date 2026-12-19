@@ -67,6 +67,12 @@ enum ImpactType {
 	Grenade = 23,
 }
 
+enum TrackingMode {
+	None = 0,
+	Manual = 1,
+	Automatic = 2,
+}
+
 @export var id: int
 @export var type: WeaponType
 
@@ -75,7 +81,6 @@ enum ImpactType {
 
 @export var category: WeaponCategory
 @export var damage_type: DamageType
-@export var tracking: int
 @export var impact_type: ImpactType
 
 @export_file("*.weapon_scene") var weapon_scene_path: String
@@ -127,6 +132,11 @@ var projectile_scene: PackedScene:
 
 @export var fire_probability: int
 @export var fire_damage: int
+
+@export var tracking_mode: TrackingMode
+@export_range(0.0, 360.0, 0.1, "radians_as_degrees") var tracking_rotation_rate: float
+@export_range(0.0, 180.0, 0.1, "radians_as_degrees") var tracking_lock_angle: float
+@export var tracking_chaff_range: float
 #endregion
 
 ## The projectile's trajectory when fired perfectly horizontal

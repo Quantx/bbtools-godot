@@ -20,7 +20,6 @@ func _load(path: String, _original_path: String, _use_sub_threads: bool, _cache_
 	
 	config.category = file.get_8()
 	config.damage_type = file.get_8()
-	config.tracking = file.get_8()
 	config.impact_type = file.get_8()
 	
 	var type_name := BBWeaponConfig.weapon_type_strings[config.type]
@@ -69,6 +68,11 @@ func _load(path: String, _original_path: String, _use_sub_threads: bool, _cache_
 	
 	config.fire_probability = file.get_8()
 	config.fire_damage = file.get_8()
+	
+	config.tracking_mode = file.get_8()
+	config.tracking_rotation_rate = file.get_float()
+	config.tracking_lock_angle = file.get_float()
+	config.tracking_chaff_range = file.get_float()
 	
 	return config
 
