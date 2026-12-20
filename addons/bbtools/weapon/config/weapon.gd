@@ -1,10 +1,10 @@
 class_name BBWeaponConfig extends Resource
 
 enum WeaponType {
-	MWEP,
-	SWEP,
-	CWEP,
-	EWEP
+	MWEP = 0,
+	SWEP = 1,
+	CWEP = 2,
+	EWEP = 3,
 }
 
 const weapon_type_strings: Dictionary[WeaponType,StringName] = {
@@ -69,8 +69,9 @@ enum ImpactType {
 
 enum TrackingMode {
 	None = 0,
-	Manual = 1,
-	Automatic = 2,
+	Manual = 1, # Lock must be established ahead of time
+	OnLaunch = 2, # Lock is established ahead of time or on launch
+	InFlight = 3, # Lock can be re-esatablished mid-flight
 }
 
 @export var id: int
@@ -94,7 +95,7 @@ var projectile_scene: PackedScene:
 
 @export var display_name: String
 
-@export var torso_turn_rate: float
+@export_range(0.0, 360.0, 0.1, "radians_as_degrees", "suffix:°/s") var torso_turn_rate: float
 @export var weight: int
 @export var sniper_scope: bool
 
@@ -134,7 +135,7 @@ var projectile_scene: PackedScene:
 @export var fire_damage: int
 
 @export var tracking_mode: TrackingMode
-@export_range(0.0, 360.0, 0.1, "radians_as_degrees") var tracking_rotation_rate: float
+@export_range(0.0, 360.0, 0.1, "radians_as_degrees", "suffix:°/s") var tracking_rotation_rate: float
 @export_range(0.0, 180.0, 0.1, "radians_as_degrees") var tracking_lock_angle: float
 @export var tracking_chaff_range: float
 #endregion
